@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { UsersThree } from '@phosphor-icons/react';
 import { ROLE_GUIDES } from './content';
-import { RoleDispenserFigure } from './anatomy/RoleDispenserFigure';
-import { DEFAULT_PLAYERS, PLAYER_PRESETS, roleBreakdownFor } from './anatomy/model';
+import { DossierFigure } from './hairline/HairlineDossier';
+import { DEFAULT_PLAYERS, PLAYER_PRESETS, RoleKind, roleBreakdownFor } from './roleBalance';
 
 export const SetupMechanismSection: React.FC = () => {
   const [players, setPlayers] = useState<number>(DEFAULT_PLAYERS);
   const [withMrWhite, setWithMrWhite] = useState<boolean>(true);
-  const [activeRoleId, setActiveRoleId] = useState<'civilian' | 'undercover' | 'mrwhite'>('civilian');
+  const [activeRoleId, setActiveRoleId] = useState<RoleKind>('civilian');
+  const [hoveredRole, setHoveredRole] = useState<RoleKind | null>(null);
   const shouldReduce = useReducedMotion();
 
   const breakdown = roleBreakdownFor(players, withMrWhite);
@@ -18,9 +19,16 @@ export const SetupMechanismSection: React.FC = () => {
     ? { duration: 0 }
     : { type: 'spring' as const, stiffness: 260, damping: 28 };
 
-  const bars = [
+  const bars: Array<{
+    key: RoleKind;
+    label: string;
+    count: number;
+    ratio: number;
+    fillClass: string;
+    textClass: string;
+  }> = [
     {
-      key: 'civilians',
+      key: 'civilian',
       label: 'Warga Sipil',
       count: breakdown.civilians,
       ratio: breakdown.civilians / players,
@@ -58,14 +66,14 @@ export const SetupMechanismSection: React.FC = () => {
             Atur meja, jaga keadilan peran.
           </h2>
           <p className="text-base sm:text-lg text-ink-muted max-w-[58ch]">
-            Pilih jumlah pemain dan lihat bagaimana mesin membagi komposisi Warga, Penyamar, dan Mr. White secara seimbang.
+            Pilih jumlah pemain lalu arahkan kursor ke rak amplop untuk melihat pembagian Warga, Penyamar, dan Mr. White secara seimbang.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Left Column: Unified Setup Simulator & Role Dossier Card (5 cols) */}
+          {/* Left Column: Hairline-framed Setup Controls & Role Dossier Card (5 cols) */}
           <div className="lg:col-span-5 flex">
-            <div className="lp-plate p-5 sm:p-6 w-full flex flex-col justify-between divide-y divide-rule gap-5">
+            <div className="bg-cardstock border border-rule rounded-3xl p-5 sm:p-6 w-full flex flex-col justify-between divide-y divide-rule gap-5">
               {/* Top: Player Count Presets */}
               <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-3">
@@ -73,7 +81,7 @@ export const SetupMechanismSection: React.FC = () => {
                     <UsersThree size={18} weight="bold" className="text-teal-dark" aria-hidden="true" />
                     <span>Jumlah pemain di meja</span>
                   </span>
-                  <span className="lp-code text-xs font-bold px-2.5 py-0.5 rounded-full bg-paper-muted border border-rule text-ink">
+                  <span className="lp-code text-xs font-bold px-2.5 py-0.5 rounded-full bg-paper border border-rule text-ink">
                     {players} pemain
                   </span>
                 </div>
@@ -89,8 +97,8 @@ export const SetupMechanismSection: React.FC = () => {
                         onClick={() => setPlayers(count)}
                         className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold lp-code cursor-pointer transition-colors ${
                           selected
-                            ? 'bg-teal-dark text-cardstock shadow-push-teal'
-                            : 'bg-paper-muted text-ink border border-rule hover:border-ink'
+                            ? 'bg-ink text-cardstock border border-ink'
+                            : 'bg-paper text-ink border border-rule hover:border-ink'
                         }`}
                       >
                         {count}
@@ -104,7 +112,7 @@ export const SetupMechanismSection: React.FC = () => {
                     className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer transition-colors ${
                       withMrWhite
                         ? 'bg-sun text-ink border border-sun-dark'
-                        : 'bg-paper-muted text-ink-muted border border-rule hover:text-ink'
+                        : 'bg-paper text-ink-muted border border-rule hover:text-ink'
                     }`}
                   >
                     {withMrWhite ? 'Mr. White aktif' : '+ Mr. White'}
@@ -114,24 +122,34 @@ export const SetupMechanismSection: React.FC = () => {
 
               {/* Middle: Animated scaleX Ratio Bars */}
               <div className="space-y-3 pt-4" aria-live="polite">
-                {bars.map((bar) => (
-                  <div key={bar.key} className="space-y-1">
-                    <div className="flex items-center justify-between text-xs sm:text-sm">
-                      <span className="font-semibold text-ink">{bar.label}</span>
-                      <span className={`lp-code font-bold ${bar.textClass}`}>
-                        {bar.count} orang
-                      </span>
+                {bars.map((bar) => {
+                  const isHighlighted = hoveredRole === bar.key;
+                  return (
+                    <div
+                      key={bar.key}
+                      className={`space-y-1 rounded-lg px-2 py-1 -mx-2 transition-colors ${
+                        isHighlighted ? 'bg-paper' : ''
+                      }`}
+                    >
+                      <div className="flex items-center justify-between text-xs sm:text-sm">
+                        <span className={isHighlighted ? 'font-bold text-ink' : 'font-semibold text-ink'}>
+                          {bar.label}
+                        </span>
+                        <span className={`lp-code font-bold ${bar.textClass}`}>
+                          {bar.count} orang
+                        </span>
+                      </div>
+                      <div className="h-2 w-full rounded-full bg-paper overflow-hidden border border-rule">
+                        <motion.div
+                          className={`h-full w-full rounded-full origin-left ${bar.fillClass}`}
+                          initial={false}
+                          animate={{ scaleX: bar.count === 0 ? 0 : Math.max(0.04, bar.ratio) }}
+                          transition={barTransition}
+                        />
+                      </div>
                     </div>
-                    <div className="h-2.5 w-full rounded-full bg-paper-muted overflow-hidden border border-rule">
-                      <motion.div
-                        className={`h-full w-full rounded-full origin-left ${bar.fillClass}`}
-                        initial={false}
-                        animate={{ scaleX: bar.count === 0 ? 0 : Math.max(0.04, bar.ratio) }}
-                        transition={barTransition}
-                      />
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               {/* Bottom: Interactive Role Guide Tabs */}
@@ -139,7 +157,7 @@ export const SetupMechanismSection: React.FC = () => {
                 <div
                   role="tablist"
                   aria-label="Penjelasan peran"
-                  className="grid grid-cols-3 gap-1 p-1 rounded-full bg-paper-muted border border-rule"
+                  className="grid grid-cols-3 gap-1 p-1 rounded-full bg-paper border border-rule"
                 >
                   {ROLE_GUIDES.map((role) => {
                     const isActive = role.id === activeRoleId;
@@ -158,7 +176,7 @@ export const SetupMechanismSection: React.FC = () => {
                           <motion.span
                             layoutId="role-tab-pill"
                             transition={barTransition}
-                            className="absolute inset-0 rounded-full bg-cardstock border border-rule shadow-print-sm"
+                            className="absolute inset-0 rounded-full bg-cardstock border border-rule"
                             aria-hidden="true"
                           />
                         )}
@@ -180,13 +198,12 @@ export const SetupMechanismSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Live /anatomy Isometric Machine (7 cols) */}
+          {/* Right Column: Live Hairline Isometric Dossier Tray (7 cols) */}
           <div className="lg:col-span-7 flex justify-center w-full">
-            <RoleDispenserFigure
-              controlledPlayers={players}
-              onPlayersChange={setPlayers}
-              hidePresetButtons
+            <DossierFigure
+              players={players}
               withMrWhite={withMrWhite}
+              onHoverRole={setHoveredRole}
             />
           </div>
         </div>

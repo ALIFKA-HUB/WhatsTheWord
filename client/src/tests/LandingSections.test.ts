@@ -35,12 +35,20 @@ describe('Landing Sections (Unified Hum + Interactive Playgrounds)', () => {
     expect(src).not.toContain('\u00b7');
   });
 
-  it('SetupMechanismSection connects RoleDispenserFigure, role tabs, and scaleX bars', () => {
+  it('SetupMechanismSection connects Hairline DossierFigure, role tabs, and scaleX bars without anatomy imports', () => {
     const src = read('SetupMechanismSection.tsx');
+    const dossierComponent = read('hairline/HairlineDossier.tsx');
+    const hairlineCss = read('hairline/hairline.css');
     expect(src).toContain('id="mekanisme"');
-    expect(src).toContain('RoleDispenserFigure');
+    expect(src).toContain('DossierFigure');
+    expect(src).toContain('roleBalance');
     expect(src).toContain('scaleX');
     expect(src).toContain('roleBreakdownFor');
+    expect(src).not.toContain('RoleDispenserFigure');
+    expect(src).not.toContain('./anatomy');
+    expect(dossierComponent).toContain('data-hairline="dossier"');
+    expect(dossierComponent).toContain('Putar tour');
+    expect(hairlineCss).not.toMatch(/transition:\s*all/);
     expect(ROLE_GUIDES).toHaveLength(3);
   });
 
