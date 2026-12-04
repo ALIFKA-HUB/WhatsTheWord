@@ -74,20 +74,20 @@ export const LandingNav: React.FC<LandingNavProps> = ({ onPlayLocal }) => {
 
   return (
     <header className="lp-nav">
-      <div className="lp-container flex items-center justify-between h-16 sm:h-[72px] gap-4">
+      <div className="lp-container flex items-center justify-between h-16 sm:h-[72px] gap-2 sm:gap-4">
         <a
           href="/"
           onClick={handleBrandClick}
-          className="font-display font-bold text-lg sm:text-xl text-ink tracking-tight no-underline hover:text-ink-muted flex items-center gap-2.5 shrink-0"
+          className="font-display font-bold text-base sm:text-xl text-ink tracking-tight no-underline hover:text-ink-muted flex items-center gap-2 sm:gap-2.5 min-w-0 shrink"
         >
           <img
             src="/favicon.svg"
             alt=""
             width={28}
             height={28}
-            className="w-7 h-7 rounded-lg shrink-0"
+            className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg shrink-0"
           />
-          <span>What’s The Word</span>
+          <span className="truncate">What’s The Word</span>
         </a>
 
         <nav

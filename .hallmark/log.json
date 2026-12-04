@@ -1,5 +1,25 @@
 [
  {
+  "axes": "light/rounded-sans/chromatic-yellow",
+  "theme": "hum",
+  "shape": "asymmetric-tabletop-stage",
+  "sections": [
+   "hero-deal"
+  ],
+  "depth": "full",
+  "waived": [],
+  "prompt": "redesign hero section",
+  "hero": "stage",
+  "signature": "bold 2x2 cardstock secret-word tiles + borderless deck rail",
+  "genre": "playful",
+  "footer": "signed-tabletop",
+  "scope": "page",
+  "mode": "redesign",
+  "imagery": "product built",
+  "date": "2026-12-04",
+  "nav": "single-line-slab"
+ },
+ {
   "date": "2026-11-17",
   "mode": "redesign",
   "depth": "full",

@@ -18,6 +18,14 @@
   --color-mint-deep-hover: oklch(36% 0.095 166);
   --color-sun-hover: oklch(88% 0.145 92);
   --color-shadow-tabletop: oklch(21% 0.016 255 / 0.04);
-  --shadow-card-hover: 0 10px 28px -6px oklch(21% 0.016 255 / 0.14), 0 4px 10px oklch(21% 0.016 255 / 0.06);
+  --shadow-card-hover: 0 10px 20px -6px oklch(21% 0.016 255 / 0.14), 0 4px 10px oklch(21% 0.016 255 / 0.06);
   --shadow-push-ink: 0 3px 0 0 oklch(14% 0.016 255);
+  --shadow-deal-card: 0 3px 0 0 var(--color-edge), 0 8px 18px -6px oklch(21% 0.016 255 / 0.11);
+  --shadow-deal-card-hover: 0 5px 0 0 var(--color-edge), 0 12px 20px -6px oklch(21% 0.016 255 / 0.16);
+  --shadow-deal-warga: 0 3px 0 0 var(--color-mint-deep), 0 8px 18px -6px oklch(41% 0.095 166 / 0.15);
+  --shadow-deal-warga-hover: 0 5px 0 0 var(--color-mint-deep), 0 12px 20px -6px oklch(41% 0.095 166 / 0.22);
+  --shadow-deal-penyamar: 0 3px 0 0 var(--color-stamp-deep), 0 8px 18px -6px oklch(43% 0.145 25 / 0.15);
+  --shadow-deal-penyamar-hover: 0 5px 0 0 var(--color-stamp-deep), 0 12px 20px -6px oklch(43% 0.145 25 / 0.22);
+  --shadow-deal-mrwhite: 0 3px 0 0 var(--color-accent-deep), 0 8px 18px -6px oklch(52% 0.12 85 / 0.15);
+  --shadow-deal-mrwhite-hover: 0 5px 0 0 var(--color-accent-deep), 0 12px 20px -6px oklch(52% 0.12 85 / 0.22);
 }

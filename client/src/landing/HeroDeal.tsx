@@ -49,28 +49,28 @@ const SCATTER_LAYOUTS: readonly (readonly [
   CardScatterPose,
 ])[] = [
   [
-    { rot: -3.4, x: 2, y: 8 },
-    { rot: 2.2, x: 0, y: -7 },
-    { rot: -2.6, x: -1, y: 6 },
-    { rot: 3.6, x: -2, y: -4 },
+    { rot: -1.0, x: 0, y: 0 },
+    { rot: 0.9, x: 0, y: 0 },
+    { rot: 0.8, x: 0, y: 0 },
+    { rot: -0.9, x: 0, y: 0 },
   ],
   [
-    { rot: 2.9, x: 2, y: -5 },
-    { rot: -3.6, x: 1, y: 8 },
-    { rot: 2.5, x: -1, y: -6 },
-    { rot: -3.1, x: -2, y: 7 },
+    { rot: 0.9, x: 0, y: 0 },
+    { rot: -1.0, x: 0, y: 0 },
+    { rot: -0.8, x: 0, y: 0 },
+    { rot: 1.0, x: 0, y: 0 },
   ],
   [
-    { rot: -3.8, x: 2, y: 7 },
-    { rot: -1.8, x: 1, y: -6 },
-    { rot: 3.2, x: -1, y: 6 },
-    { rot: -2.7, x: -2, y: -6 },
+    { rot: -1.1, x: 0, y: 0 },
+    { rot: -0.7, x: 0, y: 0 },
+    { rot: 0.9, x: 0, y: 0 },
+    { rot: -0.8, x: 0, y: 0 },
   ],
   [
-    { rot: 2.6, x: 2, y: 6 },
-    { rot: -3.3, x: 0, y: -7 },
-    { rot: -2.1, x: 1, y: 8 },
-    { rot: 3.7, x: -2, y: -5 },
+    { rot: 0.8, x: 0, y: 0 },
+    { rot: -0.9, x: 0, y: 0 },
+    { rot: -0.9, x: 0, y: 0 },
+    { rot: 1.0, x: 0, y: 0 },
   ],
 ];
 
@@ -133,7 +133,6 @@ export const HeroDeal: React.FC<HeroDealProps> = ({ onPlayLocal, onPlayOnline })
       roleText: roleSlot.roleText,
       hint: roleSlot.hint,
       pose: activeScatter[i]!,
-      label: `Kartu ${i + 1} (${seat}): ${roleSlot.word} (${roleSlot.roleText})`,
     };
   });
 
@@ -156,21 +155,21 @@ export const HeroDeal: React.FC<HeroDealProps> = ({ onPlayLocal, onPlayOnline })
       return [
         ...[0, 1, 2, 3].map((i) => {
           const pose = activeScatter[i]!;
-          const targetRot = isMobile ? pose.rot * 0.45 : pose.rot;
+          const targetRot = isMobile ? 0 : pose.rot;
           const targetX = isMobile ? 0 : pose.x;
-          const targetY = isMobile ? pose.y * 0.35 : pose.y;
+          const targetY = isMobile ? 0 : pose.y;
           return [
             scope.querySelector(`[data-card="${i}"]`) as Element,
             {
-              opacity: [0.9, 1],
-              x: [targetX - 12 + i * 5, targetX],
-              y: [targetY - 10, targetY],
-              rotate: [targetRot - 3, targetRot],
+              opacity: [0.92, 1],
+              x: [targetX - 8 + i * 3, targetX],
+              y: [targetY - 6, targetY],
+              rotate: [isMobile ? 0 : targetRot - 1.5, targetRot],
             },
-            { duration: 0.34, ease: SNAP_EASE, at: i * 0.055 },
+            { duration: 0.3, ease: SNAP_EASE, at: i * 0.05 },
           ] as const;
         }),
-        [cover as Element, { opacity: [0.1, 0] }, { duration: 0.16, at: 0.4 }],
+        [cover as Element, { opacity: [0.08, 0] }, { duration: 0.16, at: 0.38 }],
       ] as AnimationSequence;
     },
     [activeScatter]
@@ -191,16 +190,16 @@ export const HeroDeal: React.FC<HeroDealProps> = ({ onPlayLocal, onPlayOnline })
     if (!el) return;
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
     const pose = activeScatter[i]!;
-    const targetRot = isMobile ? pose.rot * 0.45 : pose.rot;
+    const targetRot = isMobile ? 0 : pose.rot;
     const targetX = isMobile ? 0 : pose.x;
-    const targetY = (isMobile ? pose.y * 0.35 : pose.y) + (raised ? -6 : 0);
+    const targetY = (isMobile ? 0 : pose.y) + (raised ? -4 : 0);
     const dur = isStatic ? 0 : 0.22;
     animate(
       el,
       {
         x: targetX,
         y: targetY,
-        rotate: raised ? targetRot * 0.55 : targetRot,
+        rotate: raised ? targetRot * 0.5 : targetRot,
       },
       { duration: dur, ease: SNAP_EASE }
     );
@@ -257,205 +256,145 @@ export const HeroDeal: React.FC<HeroDealProps> = ({ onPlayLocal, onPlayOnline })
     <section className="lp-screen lp-hero" aria-label="Hero">
       <div className="lp-container w-full">
         <div className="lp-hero-grid">
-          {/* Left Column: Commanding Display Copy & Equal-Height CTAs */}
-          <div className="flex flex-col items-start min-w-0">
-            <h1 className="lp-head lp-hero-head text-ink mb-5">
+          <div className="lp-hero-copy">
+            <h1 className="lp-head lp-hero-head text-ink">
               Satu kata beda.{' '}
               <span className="block">Siapa penyamarnya?</span>
             </h1>
-            <p className="lp-lead mb-8 max-w-[38ch]">
-              {HERO.sentence}
-            </p>
+            <p className="lp-lead">{HERO.sentence}</p>
 
-            <div className="flex flex-col sm:flex-row gap-3.5 items-stretch sm:items-center w-full sm:w-auto">
+            <div className="lp-hero-actions">
               <button
                 type="button"
                 onClick={onPlayLocal}
-                className="lp-btn lp-btn--primary w-full sm:w-auto"
+                className="lp-btn lp-btn--primary"
               >
                 {HERO.primary}
               </button>
               <button
                 type="button"
                 onClick={onPlayOnline}
-                className="lp-btn lp-btn--secondary w-full sm:w-auto"
+                className="lp-btn lp-btn--secondary"
               >
                 {HERO.secondary}
               </button>
             </div>
           </div>
 
-          {/* Right Column: Interactive Tabletop Stage + Floating Control Dock */}
-          <div className="flex flex-col items-center w-full min-w-0">
-            <div className="lp-tabletop-mat p-4 sm:p-6 w-full max-w-[780px]">
-              <div className="flex items-center justify-between gap-2 pb-3 mb-2 border-b border-rule text-xs text-ink-muted">
-                <span className="font-bold text-ink">Meja Kartu Rahasia</span>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="bg-cardstock px-2.5 py-0.5 rounded-full border border-rule font-semibold text-ink">
-                    {activePreset.category}
-                  </span>
-                  <span className="lp-code bg-paper px-2 py-0.5 rounded-full border border-rule text-ink-muted">
-                    {activePreset.code}
-                  </span>
-                </div>
-              </div>
-
-              <div className="lp-deal-table">
-                <div ref={containerRef} className="lp-deal-fan">
-                  {cards.map((card, i) => {
-                    const isPeeked = Boolean(peekedCards[i]);
-                    const stateClass = !isPeeked
-                      ? 'lp-deal-card--closed'
-                      : card.role === 'penyamar'
-                        ? 'lp-deal-card--penyamar'
-                        : card.role === 'mrwhite'
-                          ? 'lp-deal-card--mrwhite'
-                          : 'lp-deal-card--warga';
-
-                    const RoleIcon =
-                      card.role === 'penyamar'
-                        ? Detective
-                        : card.role === 'mrwhite'
-                          ? Question
-                          : ShieldCheck;
-
-                    return (
-                      <button
-                        key={card.id}
-                        type="button"
-                        data-card={i}
-                        aria-pressed={isPeeked}
-                        aria-label={card.label}
-                        onClick={() => handleCardToggle(i)}
-                        className={`lp-deal-card ${stateClass}`}
-                        style={{
-                          zIndex: isPeeked ? 15 + i : i + 1,
-                          ['--fan-rot' as string]: `${card.pose.rot}deg`,
-                          ['--fan-x' as string]: `${card.pose.x}px`,
-                          ['--fan-y' as string]: `${card.pose.y}px`,
-                          ['--lift-y' as string]: isPeeked ? '-6px' : '0px',
-                        }}
-                      >
-                        {!isPeeked && (
-                          <span
-                            className="absolute top-0 left-1/2 -translate-x-1/2 w-10 h-2 rounded-b-full bg-paper-muted border-x border-b border-rule pointer-events-none"
-                            aria-hidden="true"
-                          />
-                        )}
-
-                        {isPeeked ? (
-                          <>
-                            {/* Top Index & Semantic Role Pill */}
-                            <div className="flex items-center justify-between gap-1 w-full min-w-0">
-                              <span className="lp-code text-[10.5px] sm:text-[11px] font-bold text-ink-muted shrink-0">
-                                0{i + 1}
-                              </span>
-                              <span
-                                className={`px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0 ${
-                                  card.role === 'penyamar'
-                                    ? 'bg-stamp text-cardstock'
-                                    : card.role === 'mrwhite'
-                                      ? 'bg-sun text-ink border border-sun-dark'
-                                      : 'bg-teal-dark text-cardstock'
-                                }`}
-                              >
-                                <RoleIcon size={11} weight="bold" aria-hidden="true" />
-                                <span>{card.roleText}</span>
-                              </span>
-                            </div>
-
-                            {/* Center Secret Word Band (Single-Layer, Zero Nested Border Box) */}
-                            <div className="my-auto py-1 text-center space-y-1.5 w-full">
-                              <div
-                                className={`py-3 sm:py-3.5 px-2 rounded-xl ${
-                                  card.role === 'penyamar'
-                                    ? 'bg-cardstock'
-                                    : card.role === 'mrwhite'
-                                      ? 'bg-cardstock border border-dashed border-sun-dark'
-                                      : 'bg-teal-light/45'
-                                }`}
-                              >
-                                <span
-                                  className={`font-display font-bold block leading-tight tracking-tight ${
-                                    card.word.length > 8
-                                      ? 'text-sm sm:text-base'
-                                      : 'text-lg sm:text-xl'
-                                  } ${
-                                    card.role === 'penyamar'
-                                      ? 'text-stamp-dark'
-                                      : 'text-ink'
-                                  }`}
-                                >
-                                  {card.word}
-                                </span>
-                              </div>
-
-                              <span className="text-[11px] font-semibold text-ink-muted block">
-                                {card.hint}
-                              </span>
-                            </div>
-
-                            {/* Bottom Hairline Seat Row */}
-                            <div className="flex items-center justify-between w-full pt-2 border-t border-rule/80 text-[11px] font-bold text-ink">
-                              <span className="truncate">{card.seat}</span>
-                              <span className="text-ink-muted font-semibold shrink-0">Tutup</span>
-                            </div>
-                          </>
-                        ) : (
-                          <>
-                            {/* Closed Envelope Card Back */}
-                            <div className="flex items-center justify-between gap-1 w-full min-w-0 pt-1">
-                              <span className="lp-code text-[10.5px] sm:text-[11px] font-bold text-ink-muted shrink-0">
-                                0{i + 1}
-                              </span>
-                              <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-cardstock border border-rule text-[10px] sm:text-[10.5px] font-bold text-ink-muted whitespace-nowrap shrink-0">
-                                <LockKey size={10} weight="bold" aria-hidden="true" />
-                                <span>Rahasia</span>
-                              </span>
-                            </div>
-
-                            <div className="my-auto text-center py-2 space-y-2 w-full">
-                              <LockKey
-                                size={22}
-                                weight="duotone"
-                                className="mx-auto text-teal-dark"
-                                aria-hidden="true"
-                              />
-                              <span className="inline-block px-2.5 py-1 rounded-full bg-cardstock border border-rule text-[11px] font-bold text-ink shadow-print-sm">
-                                Kartu {card.seat}
-                              </span>
-                            </div>
-
-                            <div className="flex items-center justify-between w-full pt-2 border-t border-rule/80 text-[11px] font-bold text-teal-dark">
-                              <span>Ketuk intip</span>
-                              <Eye size={13} weight="bold" aria-hidden="true" />
-                            </div>
-                          </>
-                        )}
-                      </button>
-                    );
-                  })}
-                  <div data-cover className="lp-deal-cover" aria-hidden="true" />
-                </div>
-
-                <p className="text-xs text-ink-muted text-center mt-3" aria-live="polite">
+          <div className="lp-stage">
+            <div className="lp-stage-meta">
+              <div className="lp-stage-summary">
+                <span className="lp-stage-cat">{activePreset.category}</span>
+                <span className="lp-stage-status" aria-live="polite">
                   {includeMrWhite
-                    ? `2 Warga (${activePreset.civilian}), 1 Penyamar (${activePreset.undercover}), 1 Mr. White. Ketuk kartu untuk intip.`
-                    : `3 Warga (${activePreset.civilian}), 1 Penyamar (${activePreset.undercover}). Ketuk kartu untuk intip.`}
-                </p>
+                    ? '2 Warga, 1 Penyamar, 1 Mr. White'
+                    : '3 Warga, 1 Penyamar'}
+                </span>
               </div>
+              <span className="lp-code lp-stage-code">{activePreset.code}</span>
             </div>
 
-            {/* Responsive Floating Control Dock */}
+            <div ref={containerRef} className="lp-deal-spread">
+              {cards.map((card, i) => {
+                const isPeeked = Boolean(peekedCards[i]);
+                const stateClass = !isPeeked
+                  ? 'lp-deal-card--closed'
+                  : card.role === 'penyamar'
+                    ? 'lp-deal-card--penyamar'
+                    : card.role === 'mrwhite'
+                      ? 'lp-deal-card--mrwhite'
+                      : 'lp-deal-card--warga';
+
+                const roleClass = !isPeeked
+                  ? 'lp-deal-role--closed'
+                  : card.role === 'penyamar'
+                    ? 'lp-deal-role--penyamar'
+                    : card.role === 'mrwhite'
+                      ? 'lp-deal-role--mrwhite'
+                      : 'lp-deal-role--warga';
+
+                const RoleIcon =
+                  card.role === 'penyamar'
+                    ? Detective
+                    : card.role === 'mrwhite'
+                      ? Question
+                      : ShieldCheck;
+
+                return (
+                  <article
+                    key={card.id}
+                    data-card={i}
+                    className={`lp-deal-card ${stateClass}`}
+                    style={{
+                      zIndex: isPeeked ? 10 + i : i + 1,
+                      ['--fan-rot' as string]: `${card.pose.rot}deg`,
+                      ['--fan-x' as string]: `${card.pose.x}px`,
+                      ['--fan-y' as string]: `${card.pose.y}px`,
+                      ['--lift-y' as string]: isPeeked ? '-4px' : '0px',
+                    }}
+                  >
+                    <div className="lp-deal-top">
+                      <span className={`lp-deal-role ${roleClass}`}>
+                        {isPeeked ? (
+                          <RoleIcon size={14} weight="bold" aria-hidden="true" />
+                        ) : (
+                          <LockKey size={13} weight="bold" aria-hidden="true" />
+                        )}
+                        <span>{isPeeked ? card.roleText : 'Rahasia'}</span>
+                      </span>
+                    </div>
+
+                    {isPeeked ? (
+                      <div className="lp-deal-face">
+                        <span className="lp-deal-word">{card.word}</span>
+                        <span className="lp-deal-hint">{card.hint}</span>
+                      </div>
+                    ) : (
+                      <div className="lp-deal-face lp-deal-face--closed">
+                        <LockKey
+                          size={24}
+                          weight="duotone"
+                          className="lp-deal-lock"
+                          aria-hidden="true"
+                        />
+                        <span className="lp-deal-sealed">Tertutup</span>
+                      </div>
+                    )}
+
+                    <div className="lp-deal-foot">
+                      <span className="lp-deal-seat">{card.seat}</span>
+                      <button
+                        type="button"
+                        onClick={() => handleCardToggle(i)}
+                        aria-pressed={isPeeked}
+                        aria-label={
+                          isPeeked
+                            ? `Tutup kartu ${card.seat}`
+                            : `Intip kartu ${card.seat}`
+                        }
+                        className={`lp-peek-btn ${
+                          isPeeked ? '' : 'lp-peek-btn--open'
+                        }`}
+                      >
+                        <span>{isPeeked ? 'Tutup' : 'Intip'}</span>
+                        {!isPeeked && <Eye size={14} weight="bold" aria-hidden="true" />}
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+              <div data-cover className="lp-deal-cover" aria-hidden="true" />
+            </div>
+
             <div
-              className="lp-hero-dock mt-4"
+              className="lp-table-controls"
               role="group"
               aria-label="Kontrol meja kartu hero"
             >
               <button
                 type="button"
                 onClick={handleDealAgain}
-                className="lp-dock-btn text-ink hover:bg-paper-muted"
+                className="lp-dock-btn"
               >
                 <ArrowsClockwise size={15} weight="bold" aria-hidden="true" />
                 <span>Bagikan ulang</span>
@@ -464,11 +403,7 @@ export const HeroDeal: React.FC<HeroDealProps> = ({ onPlayLocal, onPlayOnline })
                 type="button"
                 onClick={handleToggleAllPeek}
                 aria-pressed={allPeeked}
-                className={`lp-dock-btn ${
-                  allPeeked
-                    ? 'bg-teal-dark text-cardstock'
-                    : 'text-ink hover:bg-paper-muted'
-                }`}
+                className="lp-dock-btn"
               >
                 {allPeeked ? (
                   <EyeSlash size={15} weight="bold" aria-hidden="true" />
@@ -480,7 +415,7 @@ export const HeroDeal: React.FC<HeroDealProps> = ({ onPlayLocal, onPlayOnline })
               <button
                 type="button"
                 onClick={handleNextPreset}
-                className="lp-dock-btn text-ink hover:bg-paper-muted"
+                className="lp-dock-btn"
               >
                 <Shuffle size={15} weight="bold" aria-hidden="true" />
                 <span>Ganti kata</span>
@@ -489,11 +424,7 @@ export const HeroDeal: React.FC<HeroDealProps> = ({ onPlayLocal, onPlayOnline })
                 type="button"
                 onClick={handleToggleMrWhite}
                 aria-pressed={includeMrWhite}
-                className={`lp-dock-btn ${
-                  includeMrWhite
-                    ? 'bg-sun text-ink border border-sun-dark'
-                    : 'text-ink hover:bg-paper-muted'
-                }`}
+                className="lp-dock-btn lp-dock-btn--sun"
               >
                 <UserPlus size={15} weight="bold" aria-hidden="true" />
                 <span>Mr. White</span>

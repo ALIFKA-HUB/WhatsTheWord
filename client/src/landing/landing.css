@@ -1,6 +1,7 @@
-/* Hallmark · shape: Asymmetric Tabletop Stage · genre: playful · theme: Hum (unified with DESIGN.md) · redesign: full · hero: Stage · nav: single-line slab · footer: signed tabletop · signature: interactive card table + control dock · v2.0.0 */
-/* Hallmark · pre-emit critique: P9 H9 E9 S9 R9 V9 · weakest: H, upscaled hero h1 past section h2, unified 48px CTA heights, flattened 4-layer cards, and calibrated Stage fold height */
-/* Hallmark · answered: lightweight snap motion and CSS marquee guarded behind prefers-reduced-motion and view timeline support; single primary CTA per page (F4) */
+/* Hallmark · shape: Asymmetric Tabletop Stage · genre: playful · theme: Hum (unified with DESIGN.md) · redesign: full · hero: Stage · nav: single-line slab · footer: signed tabletop · signature: bold 2x2 cardstock secret-word tiles + borderless deck rail · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, kept Hum Stage posture but elevated cards to bold center-set game tiles, cut pill count from 13 to 3, fixed base.css margin override and 375px fit */
+/* Hallmark · hero-review: fix · 5 findings · 5 resolved */
+/* Hallmark · answered: F4 single filled teal primary; F19 Chillax 500/600/700; reduced-motion and view-timeline guards active */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -104,41 +105,47 @@ button.lp-plate:hover {
 }
 
 .lp-btn--secondary {
-  background: var(--color-card);
+  background: transparent;
   color: var(--color-ink);
-  border-color: var(--color-rule);
+  border-color: var(--color-edge);
   box-shadow: var(--shadow-push-card);
 }
 
 .lp-btn--secondary:hover {
   background: var(--color-paper-2);
-  border-color: var(--color-edge);
+  border-color: var(--color-ink-2);
 }
 
 .lp-btn--nav {
-  min-height: 40px;
-  padding: 0 var(--space-md);
-  font-size: var(--text-sm);
-  background: var(--color-card);
+  min-height: 44px;
+  padding: 0 var(--space-sm);
+  font-size: var(--text-xs);
+  background: transparent;
   color: var(--color-ink);
-  border-color: var(--color-rule);
-  box-shadow: var(--shadow-push-card);
+  border-color: var(--color-edge);
+}
+
+@media (min-width: 640px) {
+  .lp-btn--nav {
+    padding: 0 var(--space-md);
+    font-size: var(--text-sm);
+  }
 }
 
 .lp-btn--nav:hover {
   background: var(--color-paper-2);
-  border-color: var(--color-edge);
+  border-color: var(--color-ink-2);
 }
 
 .lp-btn--sun {
-  background: var(--color-card);
+  background: transparent;
   color: var(--color-ink);
   border-color: var(--color-accent-deep);
   box-shadow: var(--shadow-push-sun);
 }
 
 .lp-btn--sun:hover {
-  background: var(--color-sun-hover);
+  background: var(--color-sun-soft);
 }
 
 .lp-btn:active {
@@ -316,87 +323,199 @@ button.lp-plate:hover {
   z-index: 10;
 }
 
-/* Hero & Deal Signature (Stage posture) */
+/* Hero: Asymmetric Tabletop Stage (Stage posture) */
 .lp-hero {
-  padding-top: var(--space-lg);
-  padding-bottom: var(--space-xl);
+  position: relative;
+  overflow: clip;
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-lg);
 }
 
 .lp-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-xl);
+  gap: var(--space-lg);
   align-items: center;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1024px) {
   .lp-hero {
-    min-height: clamp(660px, calc(100dvh - 72px), 808px);
+    min-height: clamp(680px, calc(100dvh - 72px), 1008px);
     display: flex;
     align-items: center;
-    padding-top: clamp(var(--space-lg), 3.5dvh, 3.25rem);
-    padding-bottom: clamp(var(--space-xl), 4dvh, 3.5rem);
+    padding-top: var(--space-lg);
+    padding-bottom: var(--space-xl);
   }
 
   .lp-hero-grid {
     grid-template-columns: minmax(0, 5.4fr) minmax(0, 6.6fr);
-    gap: clamp(var(--space-lg), 3.5vw, 3.5rem);
+    gap: clamp(var(--space-xl), 4vw, var(--space-2xl));
+  }
+}
+
+.lp-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .lp-hero-copy {
+    gap: var(--space-lg);
   }
 }
 
 .lp-root .lp-hero-head {
-  font-size: clamp(2.05rem, 2.55vw + 0.9rem, 3.375rem);
-  line-height: 1.06;
-  max-width: 20ch;
+  font-size: clamp(1.95rem, 2.5vw + 0.9rem, 3.25rem);
+  line-height: 1.04;
+  max-width: none;
+  text-wrap: initial;
 }
 
-.lp-lead {
+.lp-root .lp-lead {
   font-size: var(--text-lead);
+  font-weight: 500;
   line-height: 1.5;
-  color: var(--color-muted);
+  color: var(--color-ink-2);
+  max-width: 34ch;
 }
 
-.lp-deal-table {
-  position: relative;
+.lp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
   width: 100%;
 }
 
-.lp-deal-fan {
+.lp-hero-actions .lp-btn {
+  flex: 1 1 auto;
+  padding: 0 var(--space-md);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 640px) {
+  .lp-hero-actions {
+    width: auto;
+  }
+
+  .lp-hero-actions .lp-btn {
+    flex: 0 0 auto;
+    padding: 0 var(--space-lg);
+    font-size: var(--text-md);
+  }
+}
+
+/* Open Tabletop Card Stage (zero nested box-in-box chrome, zero pill clutter) */
+.lp-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .lp-stage {
+    gap: var(--space-md);
+  }
+}
+
+.lp-stage-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.lp-stage-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-sm);
+  min-width: 0;
+}
+
+.lp-stage-cat {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.lp-stage-status {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.lp-stage-code {
+  font-size: var(--text-xs);
+  color: var(--color-ink-2);
+  flex-shrink: 0;
+}
+
+.lp-deal-spread {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  position: relative;
-  overflow: visible;
-  padding-block: var(--space-xs);
-  padding-inline: 2px;
+  gap: var(--space-sm);
+  padding-block: var(--space-2xs);
+}
+
+@media (min-width: 640px) {
+  .lp-deal-spread {
+    gap: var(--space-lg);
+    padding-block: var(--space-xs);
+  }
 }
 
 .lp-deal-card {
-  width: 100%;
-  aspect-ratio: 3 / 4.15;
-  padding: 12px;
+  position: relative;
+  min-height: 138px;
+  padding: var(--space-sm);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: var(--space-xs);
   text-align: left;
   cursor: pointer;
-  transform-origin: center bottom;
-  position: relative;
+  transform-origin: center center;
   overflow: hidden;
-  will-change: transform;
   touch-action: manipulation;
   user-select: none;
-  border-radius: 18px;
+  border-radius: var(--radius-stock);
   background: var(--color-card);
   border: var(--rule-hair) solid var(--color-rule);
-  box-shadow: var(--shadow-push-card), var(--shadow-card);
-  transform: translate(var(--fan-x, 0px), calc(var(--fan-y, 0px) + var(--lift-y, 0px))) rotate(calc(var(--fan-rot, 0deg) * 0.45));
+  box-shadow: var(--shadow-deal-card);
+  transform: translate(0, var(--lift-y, 0px));
   transition: translate var(--dur-short) var(--ease-snap), transform var(--dur-short) var(--ease-snap), box-shadow var(--dur-short) var(--ease-snap), border-color var(--dur-micro) var(--ease-out);
+}
+
+@media (min-width: 640px) {
+  .lp-deal-card {
+    min-height: 212px;
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-card);
+    transform: translate(var(--fan-x, 0px), calc(var(--fan-y, 0px) + var(--lift-y, 0px))) rotate(var(--fan-rot, 0deg));
+  }
+}
+
+@media (min-width: 1280px) {
+  .lp-deal-card {
+    min-height: 236px;
+    padding: var(--space-lg);
+  }
 }
 
 .lp-deal-card:hover {
   border-color: var(--color-ink);
-  box-shadow: 0 5px 0 0 var(--color-edge), var(--shadow-card-hover);
+  box-shadow: var(--shadow-deal-card-hover);
   translate: 0 -4px;
 }
 
@@ -404,108 +523,262 @@ button.lp-plate:hover {
   translate: 0 1px;
 }
 
+.lp-deal-card:has(.lp-peek-btn:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
 .lp-deal-card--closed {
-  background-color: var(--color-card);
+  background-color: var(--color-paper-2);
   background-image: var(--pattern-hatch);
-  border-color: var(--color-rule);
-  box-shadow: var(--shadow-push-card), var(--shadow-card);
 }
 
 .lp-deal-card--warga {
   background: var(--color-card);
   border-color: var(--color-mint-deep);
-  box-shadow: var(--shadow-push-teal), var(--shadow-card);
+  box-shadow: var(--shadow-deal-warga);
 }
 
 .lp-deal-card--warga:hover {
   border-color: var(--color-mint-deep);
-  box-shadow: 0 5px 0 0 var(--color-mint-deep), var(--shadow-card-hover);
+  box-shadow: var(--shadow-deal-warga-hover);
 }
 
 .lp-deal-card--penyamar {
   background: var(--color-stamp-soft);
-  border-color: var(--color-accent-3);
-  box-shadow: var(--shadow-push-coral), var(--shadow-card);
+  border-color: var(--color-stamp-deep);
+  box-shadow: var(--shadow-deal-penyamar);
 }
 
 .lp-deal-card--penyamar:hover {
   border-color: var(--color-stamp-deep);
-  box-shadow: 0 5px 0 0 var(--color-stamp-deep), var(--shadow-card-hover);
+  box-shadow: var(--shadow-deal-penyamar-hover);
 }
 
 .lp-deal-card--mrwhite {
   background: var(--color-sun-soft);
   border-color: var(--color-accent-deep);
-  box-shadow: var(--shadow-push-sun), var(--shadow-card);
+  box-shadow: var(--shadow-deal-mrwhite);
 }
 
 .lp-deal-card--mrwhite:hover {
   border-color: var(--color-accent-deep);
-  box-shadow: 0 5px 0 0 var(--color-accent-deep), var(--shadow-card-hover);
+  box-shadow: var(--shadow-deal-mrwhite-hover);
 }
 
-@media (min-width: 768px) {
-  .lp-deal-fan {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    align-items: center;
-    padding-block: 20px;
-    padding-inline: 8px;
-  }
+.lp-deal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  min-width: 0;
+}
 
-  .lp-deal-card {
-    aspect-ratio: 3 / 4.35;
-    padding: 12px;
-    border-radius: 20px;
-    transform: translate(var(--fan-x, 0px), calc(var(--fan-y, 0px) + var(--lift-y, 0px))) rotate(var(--fan-rot, 0deg));
+.lp-deal-role {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .lp-deal-role {
+    font-size: var(--text-sm);
   }
 }
 
-.lp-hero-dock {
+.lp-deal-role--warga {
+  color: var(--color-mint-deep);
+}
+
+.lp-deal-role--penyamar {
+  color: var(--color-stamp-deep);
+}
+
+.lp-deal-role--mrwhite {
+  color: var(--color-ink);
+}
+
+.lp-deal-role--closed {
+  color: var(--color-ink-2);
+}
+
+.lp-deal-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-2xs);
+  min-width: 0;
+  padding-block: var(--space-2xs);
+}
+
+.lp-deal-face--closed {
+  gap: var(--space-xs);
+}
+
+.lp-deal-word {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.7vw + 0.55rem, 3rem);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.lp-deal-card--penyamar .lp-deal-word {
+  color: var(--color-stamp-deep);
+}
+
+.lp-deal-hint {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+@media (min-width: 640px) {
+  .lp-deal-hint {
+    font-size: var(--text-sm);
+  }
+}
+
+.lp-deal-lock {
+  color: var(--color-mint-deep);
+  flex-shrink: 0;
+}
+
+.lp-deal-sealed {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-ink-2);
+}
+
+@media (min-width: 640px) {
+  .lp-deal-sealed {
+    font-size: var(--text-sm);
+  }
+}
+
+.lp-deal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding-top: var(--space-xs);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.lp-deal-seat {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .lp-deal-seat {
+    font-size: var(--text-sm);
+  }
+}
+
+.lp-peek-btn {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2xs);
+  min-height: 44px;
+  margin-block: calc(var(--space-xs) * -1);
+  padding: 0 var(--space-2xs);
+  border: 0;
+  background: transparent;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-ink-2);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lp-peek-btn--open {
+  color: var(--color-mint-deep);
+}
+
+.lp-peek-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.lp-peek-btn:focus-visible {
+  outline: none;
+}
+
+/* Quiet borderless deck toolbar (subordinate to Hero CTAs) */
+.lp-table-controls {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  padding: 4px;
-  width: 100%;
-  border-radius: var(--radius-stock);
-  background: var(--color-card);
-  border: var(--rule-hair) solid var(--color-rule);
-  box-shadow: var(--shadow-card);
+  gap: var(--space-2xs);
+  padding-top: var(--space-xs);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+@media (min-width: 640px) {
+  .lp-table-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    padding-top: var(--space-sm);
+  }
 }
 
 .lp-dock-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-xs);
   min-height: 44px;
-  padding: 0 12px;
-  border-radius: 12px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-input);
   border: var(--rule-hair) solid transparent;
-  font-size: var(--text-xs);
-  font-weight: 700;
+  background: transparent;
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
 
-.lp-dock-btn:active {
-  transform: translateY(1px);
+.lp-dock-btn:hover {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
 }
 
-@media (min-width: 768px) {
-  .lp-hero-dock {
-    display: inline-flex;
-    flex-wrap: wrap;
-    width: auto;
-    border-radius: var(--radius-pill);
-  }
+.lp-dock-btn[aria-pressed="true"] {
+  background: var(--color-paper-2);
+  color: var(--color-mint-deep);
+  font-weight: 700;
+}
 
-  .lp-dock-btn {
-    min-height: 40px;
-    padding: 0 16px;
-    border-radius: var(--radius-pill);
-  }
+.lp-dock-btn--sun[aria-pressed="true"] {
+  background: var(--color-paper-2);
+  color: var(--color-accent-deep);
+  font-weight: 700;
+}
+
+.lp-dock-btn:active {
+  transform: translateY(1px);
 }
 
 .lp-deal-cover {
